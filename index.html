@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firevia • Roblox Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #13131a;
+      --fire1: #ff6a00;
+      --fire2: #ffb347;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(255,106,0,0.15), transparent 60%),
+                  radial-gradient(800px 400px at 90% 10%, rgba(255,179,71,0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .logo svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    nav a {
+      color: var(--muted);
+      margin-left: 28px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 80px 48px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, var(--fire1), var(--fire2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .actions button {
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-right: 16px;
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, var(--fire1), var(--fire2));
+      color: #000;
+      box-shadow: 0 10px 40px rgba(255,106,0,.35);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 50px rgba(255,106,0,.5);
+    }
+
+    .btn-sec {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid #2a2a35;
+    }
+
+    .showcase {
+      background: linear-gradient(180deg, rgba(255,106,0,0.12), rgba(0,0,0,0));
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at center, rgba(255,106,0,0.25), transparent 60%);
+      filter: blur(80px);
+      animation: pulse 6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: .6; }
+      to { opacity: 1; }
+    }
+
+    .products {
+      padding: 60px 48px 100px;
+    }
+
+    .products h2 {
+      font-size: 2.2rem;
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #16161f, #101017);
+      border-radius: var(--radius);
+      padding: 26px;
+      border: 1px solid #1f1f2a;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .75rem;
+      background: rgba(255,106,0,.15);
+      color: var(--fire2);
+      margin-bottom: 14px;
+    }
+
+    .card h3 { margin-bottom: 10px; }
+
+    .price {
+      margin: 18px 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--fire1), var(--fire2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .buy {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--fire1), var(--fire2));
+      color: #000;
+    }
+
+    footer {
+      padding: 40px 48px;
+      color: var(--muted);
+      border-top: 1px solid #1f1f2a;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- LOGO FIREVIA (SVG) -->
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fire" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6a00"/>
+          <stop offset="100%" stop-color="#ffb347"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 5 C65 25 85 35 85 60 C85 80 68 95 50 95 C32 95 15 80 15 60 C15 40 35 30 40 20 C42 35 55 40 55 55 C55 65 48 72 50 80 C62 72 70 60 70 50 C70 35 60 25 50 5 Z" fill="url(#fire)"/>
+    </svg>
+    Firevia
+  </div>
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Loja</a>
+    <a href="#">Comunidade</a>
+    <a href="#">Suporte</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Venda no Roblox<br>com poder total</h1>
+    <p>A Firevia é uma comunidade e loja digital focada em Robux, Gamepasses e itens exclusivos para mapas. Rápido, seguro e feito pra quem cria e joga.</p>
+    <div class="actions">
+      <button class="btn-main">Explorar loja</button>
+      <button class="btn-sec">Entrar na comunidade</button>
+    </div>
+  </div>
+
+  <div class="showcase">
+    <div class="glow"></div>
+    <p style="position:relative; font-size:1.1rem;">🔥 Pagamentos rápidos<br>🎮 Itens premium<br>⚡ Entrega automática</p>
+  </div>
+</section>
+
+<section class="products">
+  <h2>Produtos em destaque</h2>
+  <div class="grid">
+
+    <div class="card">
+      <span class="tag">Mais vendido</span>
+      <h3>Robux – 1.000</h3>
+      <p class="price">R$ 34,90</p>
+      <button class="buy">Comprar</button>
+    </div>
+
+    <div class="card">
+      <span class="tag">Gamepass</span>
+      <h3>VIP Map Pass</h3>
+      <p class="price">R$ 19,90</p>
+      <button class="buy">Comprar</button>
+    </div>
+
+    <div class="card">
+      <span class="tag">Item exclusivo</span>
+      <h3>Espada Firevia</h3>
+      <p class="price">R$ 9,90</p>
+      <button class="buy">Comprar</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Firevia • Plataforma não afiliada à Roblox Corporation
+</footer>
+
+</body>
+</html>
